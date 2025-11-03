@@ -262,6 +262,31 @@ chat_client = LlmChat(...).with_model("openai", "gpt-4o")  # or other model
 
 ## Production Deployment Notes
 
+### Docker Deployment
+
+This project includes full Docker support for easy deployment:
+
+**Quick Deploy with Docker:**
+```bash
+# Start all services (frontend, backend, MongoDB)
+docker-compose up -d
+
+# Push to Docker Hub
+docker tag corpintel-backend:latest yourusername/corpintel-backend:latest
+docker tag corpintel-frontend:latest yourusername/corpintel-frontend:latest
+docker push yourusername/corpintel-backend:latest
+docker push yourusername/corpintel-frontend:latest
+```
+
+See **[DOCKER_README.md](DOCKER_README.md)** for complete Docker documentation including:
+- Building individual images
+- Pushing to Docker Hub
+- Kubernetes deployment
+- CI/CD integration
+- Troubleshooting
+
+### Manual Deployment
+
 Before deploying to production:
 
 1. **Security**: 

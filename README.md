@@ -46,7 +46,22 @@ CorpIntel Chat is an AI-powered chatbot platform designed to help employees quic
 
 ## Installation & Setup
 
-### Prerequisites
+### Option 1: Docker (Recommended)
+
+The fastest way to get started! See **[DOCKER_README.md](DOCKER_README.md)** for complete Docker deployment guide.
+
+```bash
+# Quick start with Docker Compose
+docker-compose up -d
+
+# Access the application
+# Frontend: http://localhost:3000
+# Backend: http://localhost:8001
+```
+
+### Option 2: Manual Installation
+
+#### Prerequisites
 - Node.js (v16+)
 - Python 3.11+
 - MongoDB

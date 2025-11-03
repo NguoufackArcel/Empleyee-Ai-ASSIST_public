@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { MessageSquare, Database, X } from 'lucide-react';
+import { MessageSquare, Database, TrendingUp, X } from 'lucide-react';
 import { Button } from './ui/button';
 import { cn } from '../lib/utils';
 
@@ -10,6 +10,7 @@ const Sidebar = ({ isOpen, onToggle }) => {
 
   const menuItems = [
     { icon: MessageSquare, label: 'Chat', path: '/', testId: 'nav-chat' },
+    { icon: TrendingUp, label: 'Dashboards', path: '/dashboards', testId: 'nav-dashboards' },
     { icon: Database, label: 'Data', path: '/data', testId: 'nav-data' },
   ];
 

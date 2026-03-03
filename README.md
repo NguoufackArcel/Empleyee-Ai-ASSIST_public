@@ -7,7 +7,7 @@ CorpIntel Chat is an AI-powered chatbot platform designed to help employees quic
 ### Chat Interface
 - **AI-Powered Responses**: Intelligent responses using OpenAI GPT-4o-mini (or Emergent LLM key)
 - **Demo Fallback**: Pre-configured demo responses when AI is unavailable
-- **Chat History**: Persistent conversation history stored in MongoDB
+- **Chat History**: Persistent conversation history in browser
 - **Export Functionality**: Download chat conversations as text files
 - **Sample Questions**: Quick-start buttons for common queries
 
@@ -37,12 +37,12 @@ CorpIntel Chat is an AI-powered chatbot platform designed to help employees quic
 
 **Backend:**
 - FastAPI (Python)
-- Motor (async MongoDB driver)
-- emergentintegrations library for LLM integration
+- Chromadb
+- Langchain for LLM / Agent integration
 - Pydantic for data validation
 
 **Database:**
-- MongoDB
+- Chromadb
 
 ## Installation & Setup
 
@@ -64,7 +64,7 @@ docker-compose up -d
 #### Prerequisites
 - Node.js (v16+)
 - Python 3.11+
-- MongoDB
+- Chromadb
 - Yarn package manager
 
 ### Backend Setup
@@ -81,23 +81,7 @@ pip install -r requirements.txt
 
 3. Configure environment variables in `/app/backend/.env`:
 ```env
-MONGO_URL="mongodb://localhost:27017"
-DB_NAME="corpintel_database"
-CORS_ORIGINS="*"
-EMERGENT_LLM_KEY=sk-emergent-a36Bd6055C969Ac746
 OPENAI_API_KEY=your_openai_api_key_here
-```
-
-**Important**: 
-- The `EMERGENT_LLM_KEY` is pre-configured and will work out of the box
-- If you have your own OpenAI API key, add it to `OPENAI_API_KEY` (optional)
-- The system will use `OPENAI_API_KEY` if provided, otherwise falls back to `EMERGENT_LLM_KEY`
-- If no keys work, the system uses pre-configured demo responses
-
-4. Start the backend server:
-```bash
-# The backend is managed by supervisor
-sudo supervisorctl restart backend
 ```
 
 ### Frontend Setup
@@ -115,12 +99,6 @@ yarn install
 3. The frontend environment is pre-configured in `/app/frontend/.env`:
 ```env
 REACT_APP_BACKEND_URL=https://ai-employee-help.preview.emergentagent.com
-```
-
-4. Start the frontend:
-```bash
-# The frontend is managed by supervisor
-sudo supervisorctl restart frontend
 ```
 
 ## Usage
@@ -213,47 +191,8 @@ The application comes with comprehensive mock data:
 └── README.md
 ```
 
-## Customization
-
-### Adding New Departments
-Edit `/app/backend/server.py` and add data to the `MOCK_DATA` dictionary:
-
-```python
-MOCK_DATA = {
-    "your_department": [
-        {"id": "1", "field": "value", ...},
-        # Add more records
-    ]
-}
-```
-
-### Adding New Demo Responses
-Edit the `DEMO_RESPONSES` dictionary in `server.py`:
-
-```python
-DEMO_RESPONSES = {
-    "keyword": "Your custom response here",
-}
-```
-
-### Changing AI Model
-The application uses `gpt-4o-mini` by default. To change the model, edit `server.py`:
-
-```python
-chat_client = LlmChat(...).with_model("openai", "gpt-4o")  # or other model
-```
 
 ## Troubleshooting
-
-### Backend Issues
-- Check logs: `tail -f /var/log/supervisor/backend.err.log`
-- Verify MongoDB is running: `sudo systemctl status mongod`
-- Restart backend: `sudo supervisorctl restart backend`
-
-### Frontend Issues
-- Check logs: `tail -f /var/log/supervisor/frontend.err.log`
-- Clear cache: `rm -rf /app/frontend/node_modules/.cache`
-- Restart frontend: `sudo supervisorctl restart frontend`
 
 ### AI Not Responding
 - Verify API keys in `/app/backend/.env`
@@ -267,16 +206,6 @@ chat_client = LlmChat(...).with_model("openai", "gpt-4o")  # or other model
 This project includes full Docker support for easy deployment:
 
 **Quick Deploy with Docker:**
-```bash
-# Start all services (frontend, backend, MongoDB)
-docker-compose up -d
-
-# Push to Docker Hub
-docker tag corpintel-backend:latest yourusername/corpintel-backend:latest
-docker tag corpintel-frontend:latest yourusername/corpintel-frontend:latest
-docker push yourusername/corpintel-backend:latest
-docker push yourusername/corpintel-frontend:latest
-```
 
 See **[DOCKER_README.md](DOCKER_README.md)** for complete Docker documentation including:
 - Building individual images
@@ -284,30 +213,6 @@ See **[DOCKER_README.md](DOCKER_README.md)** for complete Docker documentation i
 - Kubernetes deployment
 - CI/CD integration
 - Troubleshooting
-
-### Manual Deployment
-
-Before deploying to production:
-
-1. **Security**: 
-   - Update CORS_ORIGINS to specific domains
-   - Use environment-specific API keys
-   - Enable authentication/authorization
-
-2. **Database**:
-   - Use a production MongoDB instance
-   - Implement proper indexing
-   - Set up backups
-
-3. **Performance**:
-   - Enable caching for frequent queries
-   - Implement rate limiting
-   - Use CDN for static assets
-
-4. **Monitoring**:
-   - Set up logging and monitoring
-   - Track API usage and costs
-   - Monitor error rates
 
 ## License
 

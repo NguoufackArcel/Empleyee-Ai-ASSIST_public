@@ -33,7 +33,6 @@ docker-compose down -v
 
 - **Frontend**: http://localhost:3000
 - **Backend API**: http://localhost:8001
-- **MongoDB**: localhost:27017
 
 ## Building Individual Images
 
@@ -46,12 +45,7 @@ docker build -t corpintel-backend:latest .
 # Run backend container
 docker run -d \
   --name corpintel-backend \
-  -p 8001:8001 \
-  -e MONGO_URL="mongodb://admin:admin123@mongodb:27017/corpintel_database?authSource=admin" \
-  -e DB_NAME="corpintel_database" \
-  -e CORS_ORIGINS="*" \
-  -e EMERGENT_LLM_KEY="sk-emergent-a36Bd6055C969Ac746" \
-  corpintel-backend:latest
+  -p 8001:8001
 ```
 
 ### Frontend Image
@@ -104,99 +98,10 @@ docker push yourusername/corpintel-frontend:v1.0.0
 
 ### 4. Create a Docker Compose File for Public Use
 
-Create a `docker-compose.public.yml` file with your Docker Hub images:
-
-```yaml
-version: '3.8'
-
-services:
-  mongodb:
-    image: mongo:7.0
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: admin123
-      MONGO_INITDB_DATABASE: corpintel_database
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongodb_data:/data/db
-
-  backend:
-    image: yourusername/corpintel-backend:latest
-    ports:
-      - "8001:8001"
-    environment:
-      - MONGO_URL=mongodb://admin:admin123@mongodb:27017/corpintel_database?authSource=admin
-      - DB_NAME=corpintel_database
-      - CORS_ORIGINS=*
-      - EMERGENT_LLM_KEY=sk-emergent-a36Bd6055C969Ac746
-      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
-    depends_on:
-      - mongodb
-
-  frontend:
-    image: yourusername/corpintel-frontend:latest
-    ports:
-      - "3000:80"
-    depends_on:
-      - backend
-
-volumes:
-  mongodb_data:
-```
 
 ## Environment Variables
 
 ### Backend Variables
-
-- `MONGO_URL`: MongoDB connection string
-- `DB_NAME`: Database name
-- `CORS_ORIGINS`: Allowed CORS origins (use `*` for development)
-- `EMERGENT_LLM_KEY`: Pre-configured universal AI key
-- `OPENAI_API_KEY`: (Optional) Your OpenAI API key
-
-### Frontend Variables
-
-Set during build time in `.env` file or pass as build args:
-
-- `REACT_APP_BACKEND_URL`: Backend API URL
-
-## Production Deployment
-
-### Using Docker Swarm
-
-```bash
-# Initialize swarm
-docker swarm init
-
-# Deploy stack
-docker stack deploy -c docker-compose.yml corpintel
-
-# Check services
-docker service ls
-
-# Remove stack
-docker stack rm corpintel
-```
-
-### Using Kubernetes
-
-Create Kubernetes manifests from Docker Compose:
-
-```bash
-# Install kompose
-curl -L https://github.com/kubernetes/kompose/releases/download/v1.31.2/kompose-linux-amd64 -o kompose
-chmod +x kompose
-sudo mv kompose /usr/local/bin/kompose
-
-# Convert to Kubernetes manifests
-kompose convert -f docker-compose.yml
-
-# Deploy to Kubernetes
-kubectl apply -f .
-```
-
-## Troubleshooting
 
 ### Check Container Logs
 
@@ -207,7 +112,6 @@ docker-compose logs -f
 # Specific service
 docker-compose logs -f backend
 docker-compose logs -f frontend
-docker-compose logs -f mongodb
 ```
 
 ### Check Container Status
@@ -237,8 +141,6 @@ docker exec -it corpintel-backend /bin/bash
 # Frontend
 docker exec -it corpintel-frontend /bin/sh
 
-# MongoDB
-docker exec -it corpintel-mongodb mongosh
 ```
 
 ### Reset Everything
@@ -263,7 +165,6 @@ All services have built-in health checks:
 # Check health status
 docker inspect --format='{{.State.Health.Status}}' corpintel-backend
 docker inspect --format='{{.State.Health.Status}}' corpintel-frontend
-docker inspect --format='{{.State.Health.Status}}' corpintel-mongodb
 ```
 
 ## Image Sizes
@@ -272,7 +173,6 @@ Optimized for production:
 
 - **Backend**: ~300-400 MB (Python slim base)
 - **Frontend**: ~25-30 MB (nginx alpine + built assets)
-- **MongoDB**: ~700 MB (official image)
 
 ## Security Best Practices
 

@@ -108,7 +108,6 @@ docker-compose restart
 
 # Execute command in container
 docker exec -it corpintel-backend bash
-docker exec -it corpintel-mongodb mongosh
 
 # Check health
 docker inspect --format='{{.State.Health.Status}}' corpintel-backend
@@ -123,7 +122,6 @@ docker inspect --format='{{.State.Health.Status}}' corpintel-backend
 Create a `.env` file in the project root:
 
 ```env
-MONGO_PASSWORD=your_secure_password
 OPENAI_API_KEY=your_openai_key
 DOCKER_USERNAME=your_dockerhub_username
 ```
@@ -167,19 +165,6 @@ docker-compose logs backend
 # Rebuild
 docker-compose build --no-cache backend
 docker-compose up -d
-```
-
-### MongoDB Connection Issues
-
-```bash
-# Check MongoDB is running
-docker-compose ps mongodb
-
-# Check MongoDB logs
-docker-compose logs mongodb
-
-# Restart MongoDB
-docker-compose restart mongodb
 ```
 
 ---

@@ -1,0 +1,51 @@
+{
+  "hr": [
+    {"id": "1", "name": "Alice Johnson", "department": "HR", "position": "HR Manager", "salary": 85000, "status": "Active"},
+    {"id": "2", "name": "Bob Smith", "department": "HR", "position": "Recruiter", "salary": 65000, "status": "Active"},
+    {"id": "3", "name": "Carol White", "department": "HR", "position": "HR Coordinator", "salary": 55000, "status": "Active"},
+    {"id": "4", "name": "David Brown", "department": "HR", "position": "Training Specialist", "salary": 60000, "status": "On Leave"},
+    {"id": "5", "name": "Emma Davis", "department": "HR", "position": "Benefits Administrator", "salary": 58000, "status": "Active"},
+
+    {"id": "6", "name": "Frank Wilson", "department": "Finance", "position": "Finance Manager", "salary": 95000, "status": "Active"},
+    {"id": "7", "name": "Grace Lee", "department": "Finance", "position": "Accountant", "salary": 72000, "status": "Active"},
+    {"id": "8", "name": "Henry Miller", "department": "Finance", "position": "Financial Analyst", "salary": 68000, "status": "Active"},
+    {"id": "9", "name": "Irene Clark", "department": "Finance", "position": "Payroll Specialist", "salary": 58000, "status": "Active"},
+    {"id": "10", "name": "Jake Thompson", "department": "Finance", "position": "Accounts Payable Clerk", "salary": 52000, "status": "Active"},
+
+    {"id": "11", "name": "Karen Martinez", "department": "IT", "position": "IT Director", "salary": 120000, "status": "Active"},
+    {"id": "12", "name": "Liam Anderson", "department": "IT", "position": "Software Engineer", "salary": 90000, "status": "Active"},
+    {"id": "13", "name": "Mia Harris", "department": "IT", "position": "System Administrator", "salary": 78000, "status": "Active"},
+    {"id": "14", "name": "Noah Walker", "department": "IT", "position": "Network Engineer", "salary": 82000, "status": "On Leave"},
+    {"id": "15", "name": "Olivia Young", "department": "IT", "position": "Cybersecurity Analyst", "salary": 96000, "status": "Active"},
+
+    {"id": "16", "name": "Paul King", "department": "Sales", "position": "Sales Manager", "salary": 98000, "status": "Active"},
+    {"id": "17", "name": "Quinn Scott", "department": "Sales", "position": "Account Executive", "salary": 75000, "status": "Active"},
+    {"id": "18", "name": "Rachel Green", "department": "Sales", "position": "Sales Associate", "salary": 62000, "status": "Active"},
+    {"id": "19", "name": "Samuel Adams", "department": "Sales", "position": "Sales Analyst", "salary": 68000, "status": "Active"},
+    {"id": "20", "name": "Tina Roberts", "department": "Sales", "position": "Regional Sales Lead", "salary": 88000, "status": "On Leave"},
+
+    {"id": "21", "name": "Uma Parker", "department": "Operations", "position": "Operations Manager", "salary": 92000, "status": "Active"},
+    {"id": "22", "name": "Victor Turner", "department": "Operations", "position": "Logistics Coordinator", "salary": 58000, "status": "Active"},
+    {"id": "23", "name": "Wendy Brooks", "department": "Operations", "position": "Supply Chain Analyst", "salary": 70000, "status": "Active"},
+    {"id": "24", "name": "Xander Hayes", "department": "Operations", "position": "Warehouse Supervisor", "salary": 54000, "status": "Active"},
+    {"id": "25", "name": "Yara Patel", "department": "Operations", "position": "Inventory Manager", "salary": 76000, "status": "Active"},
+
+    {"id": "26", "name": "Zane Carter", "department": "Marketing", "position": "Marketing Manager", "salary": 94000, "status": "Active"},
+    {"id": "27", "name": "Ava Mitchell", "department": "Marketing", "position": "Content Strategist", "salary": 62000, "status": "Active"},
+    {"id": "28", "name": "Benjamin Lopez", "department": "Marketing", "position": "SEO Specialist", "salary": 65000, "status": "Active"},
+    {"id": "29", "name": "Chloe Rivera", "department": "Marketing", "position": "Graphic Designer", "salary": 60000, "status": "Active"},
+    {"id": "30", "name": "Daniel Perez", "department": "Marketing", "position": "Social Media Manager", "salary": 58000, "status": "On Leave"},
+
+    {"id": "31", "name": "Elena Moore", "department": "Customer Support", "position": "Support Manager", "salary": 78000, "status": "Active"},
+    {"id": "32", "name": "Felix Reed", "department": "Customer Support", "position": "Customer Support Specialist", "salary": 52000, "status": "Active"},
+    {"id": "33", "name": "Gina Foster", "department": "Customer Support", "position": "Technical Support Agent", "salary": 56000, "status": "Active"},
+    {"id": "34", "name": "Hank Stewart", "department": "Customer Support", "position": "Call Center Associate", "salary": 45000, "status": "Active"},
+    {"id": "35", "name": "Isabella Torres", "department": "Customer Support", "position": "Support Analyst", "salary": 60000, "status": "Active"},
+
+    {"id": "36", "name": "James Rivera", "department": "IT", "position": "Cloud Engineer", "salary": 105000, "status": "Active"},
+    {"id": "37", "name": "Kara Phillips", "department": "Finance", "position": "Risk Analyst", "salary": 88000, "status": "Active"},
+    {"id": "38", "name": "Leo Morgan", "department": "HR", "position": "HR Generalist", "salary": 63000, "status": "Active"},
+    {"id": "39", "name": "Mason Hall", "department": "Sales", "position": "Sales Operations Analyst", "salary": 70000, "status": "Active"},
+    {"id": "40", "name": "Natalie Cooper", "department": "Operations", "position": "Quality Assurance Lead", "salary": 83000, "status": "Active"}
+  ]
+}

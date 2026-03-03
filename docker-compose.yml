@@ -8,7 +8,7 @@ services:
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: admin123
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-admin123}
       MONGO_INITDB_DATABASE: corpintel_database
     ports:
       - "27017:27017"
@@ -33,18 +33,24 @@ services:
     ports:
       - "8001:8001"
     environment:
-      - MONGO_URL=mongodb://admin:admin123@mongodb:27017/corpintel_database?authSource=admin
+      - MONGO_URL=mongodb://admin:${MONGO_PASSWORD:-admin123}@mongodb:27017/corpintel_database?authSource=admin
       - DB_NAME=corpintel_database
       - CORS_ORIGINS=*
-      - EMERGENT_LLM_KEY=sk-emergent-a36Bd6055C969Ac746
+      #- EMERGENT_LLM_KEY=sk-emergent-a36Bd6055C969Ac746
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - BOOK_DIR=/app/data
+      - DB_DIR=/app/db
+      - FILES_OUTPUT_PATH=/app/data
+    volumes:
+      - ./Data:/app/data
+      - ./DB:/app/db
     depends_on:
       mongodb:
         condition: service_healthy
     networks:
       - corpintel-network
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8001/api/"]
+      test: [ "CMD", "curl", "-f", "http://localhost:8001/api/" ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -54,8 +60,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-      args:
-        - REACT_APP_BACKEND_URL=http://localhost:8001
+      #args: # - REACT_APP_BACKEND_URL=http://backend:8001
     container_name: corpintel-frontend
     restart: unless-stopped
     ports:
@@ -65,7 +70,7 @@ services:
     networks:
       - corpintel-network
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      test: [ "CMD", "curl", "-f", "http://localhost:80" ]
       interval: 30s
       timeout: 10s
       retries: 3

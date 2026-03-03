@@ -11,7 +11,7 @@ import {
 } from '../components/ui/accordion';
 import Sidebar from '../components/Sidebar';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = "http://localhost:8001"//process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const DataPage = () => {
@@ -27,7 +27,7 @@ const DataPage = () => {
     try {
       const response = await axios.get(`${API}/departments`);
       setDepartments(response.data.departments);
-      
+
       // Load data for all departments
       for (const dept of response.data.departments) {
         const dataResponse = await axios.get(`${API}/data/${dept.id}`);
@@ -47,7 +47,7 @@ const DataPage = () => {
 
     // Get headers from first object
     const headers = Object.keys(data[0]);
-    
+
     // Create CSV content
     let csv = headers.join(',') + '\n';
     data.forEach(row => {
@@ -100,9 +100,9 @@ const DataPage = () => {
               >
                 {headers.map(header => (
                   <td key={header} className="px-4 py-3 text-sm text-slate-700">
-                    {typeof row[header] === 'number' && header.toLowerCase().includes('budget') || 
-                     typeof row[header] === 'number' && header.toLowerCase().includes('salary') || 
-                     typeof row[header] === 'number' && header.toLowerCase().includes('spent')
+                    {typeof row[header] === 'number' && header.toLowerCase().includes('budget') ||
+                      typeof row[header] === 'number' && header.toLowerCase().includes('salary') ||
+                      typeof row[header] === 'number' && header.toLowerCase().includes('spent')
                       ? `$${row[header].toLocaleString()}`
                       : row[header]}
                   </td>
@@ -118,7 +118,7 @@ const DataPage = () => {
   return (
     <div className="flex h-screen bg-gradient-to-br from-slate-50 to-slate-100">
       <Sidebar isOpen={sidebarOpen} onToggle={() => setSidebarOpen(!sidebarOpen)} />
-      
+
       <div className="flex-1 overflow-y-auto">
         {/* Header */}
         <div className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between shadow-sm sticky top-0 z-10">
@@ -138,7 +138,7 @@ const DataPage = () => {
                 <Database className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-slate-800" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Company Data</h1>
+                <h1 className="text-2xl font-bold text-slate-800" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>Company Data</h1>
                 <p className="text-sm text-slate-500">View and export departmental information</p>
               </div>
             </div>

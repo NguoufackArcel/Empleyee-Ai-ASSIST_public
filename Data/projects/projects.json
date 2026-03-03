@@ -1,0 +1,94 @@
+{
+  "projects": [
+    {
+      "id": "1",
+      "name": "Project Orion",
+      "status": "75% Complete",
+      "lead": "Sarah Chen",
+      "team_size": 8,
+      "deadline": "2025-12-15",
+      "priority": "High"
+    },
+    {
+      "id": "2",
+      "name": "Project Phoenix",
+      "status": "40% Complete",
+      "lead": "Michael Park",
+      "team_size": 5,
+      "deadline": "2026-02-28",
+      "priority": "Medium"
+    },
+    {
+      "id": "3",
+      "name": "Project Atlas",
+      "status": "90% Complete",
+      "lead": "Jennifer Liu",
+      "team_size": 6,
+      "deadline": "2025-11-30",
+      "priority": "High"
+    },
+    {
+      "id": "4",
+      "name": "Project Nova",
+      "status": "20% Complete",
+      "lead": "Robert Kim",
+      "team_size": 4,
+      "deadline": "2026-03-31",
+      "priority": "Low"
+    },
+    {
+      "id": "5",
+      "name": "Project Zenith",
+      "status": "60% Complete",
+      "lead": "Amanda Taylor",
+      "team_size": 7,
+      "deadline": "2026-01-15",
+      "priority": "Medium"
+    },
+    {
+      "id": "6",
+      "name": "Project Eclipse",
+      "status": "50% Complete",
+      "lead": "Daniel Harper",
+      "team_size": 9,
+      "deadline": "2026-04-10",
+      "priority": "High"
+    },
+    {
+      "id": "7",
+      "name": "Project Horizon",
+      "status": "30% Complete",
+      "lead": "Emily Wright",
+      "team_size": 6,
+      "deadline": "2026-02-10",
+      "priority": "Medium"
+    },
+    {
+      "id": "8",
+      "name": "Project Vanguard",
+      "status": "85% Complete",
+      "lead": "Chris Miller",
+      "team_size": 10,
+      "deadline": "2025-12-01",
+      "priority": "High"
+    },
+    {
+      "id": "9",
+      "name": "Project Nebula",
+      "status": "65% Complete",
+      "lead": "Olivia Moore",
+      "team_size": 5,
+      "deadline": "2026-01-30",
+      "priority": "Medium"
+    },
+    {
+      "id": "10",
+      "name": "Project Quantum",
+      "status": "10% Complete",
+      "lead": "James Lee",
+      "team_size": 4,
+      "deadline": "2026-06-15",
+      "priority": "Low"
+    }
+  ]
+}

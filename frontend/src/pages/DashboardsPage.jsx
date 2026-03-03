@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from '../components/ui/select';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = "http://localhost:8001"//process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const COLORS = ['#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#06b6d4', '#6366f1'];
@@ -30,7 +30,7 @@ const DashboardsPage = () => {
     try {
       const response = await axios.get(`${API}/departments`);
       const depts = response.data.departments;
-      
+
       for (const dept of depts) {
         const dataResponse = await axios.get(`${API}/data/${dept.id}`);
         setDepartmentData(prev => ({
@@ -82,14 +82,14 @@ const DashboardsPage = () => {
   ] : [];
 
   // Knowledge Base data
-  const kbCategoryData = departmentData.knowledge_base ? 
+  const kbCategoryData = departmentData.knowledge_base ?
     Object.entries(
       departmentData.knowledge_base.reduce((acc, doc) => {
         acc[doc.category] = (acc[doc.category] || 0) + doc.views;
         return acc;
       }, {})
     ).map(([name, value]) => ({ name, value }))
-  : [];
+    : [];
 
   // Reports data
   const reportsTypeData = departmentData.reports ?
@@ -99,7 +99,7 @@ const DashboardsPage = () => {
         return acc;
       }, {})
     ).map(([name, value]) => ({ name, value }))
-  : [];
+    : [];
 
   const renderCustomLabel = (entry) => {
     return `${entry.name}: ${entry.value}`;
@@ -108,7 +108,7 @@ const DashboardsPage = () => {
   return (
     <div className="flex h-screen bg-gradient-to-br from-slate-50 to-slate-100">
       <Sidebar isOpen={sidebarOpen} onToggle={() => setSidebarOpen(!sidebarOpen)} />
-      
+
       <div className="flex-1 overflow-y-auto">
         {/* Header */}
         <div className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between shadow-sm sticky top-0 z-10">
@@ -127,7 +127,7 @@ const DashboardsPage = () => {
                 <TrendingUp className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-slate-800" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Data Visualizations</h1>
+                <h1 className="text-2xl font-bold text-slate-800" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>Data Visualizations</h1>
                 <p className="text-sm text-slate-500">Interactive charts and insights</p>
               </div>
             </div>
@@ -152,7 +152,7 @@ const DashboardsPage = () => {
           {/* HR Section */}
           {(selectedDept === 'all' || selectedDept === 'hr') && departmentData.hr && (
             <div className="space-y-4" data-testid="hr-visualizations">
-              <h2 className="text-xl font-bold text-slate-800" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Human Resources</h2>
+              <h2 className="text-xl font-bold text-slate-800" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>Human Resources</h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <Card className="shadow-md">
                   <CardHeader>
@@ -164,7 +164,7 @@ const DashboardsPage = () => {
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                         <XAxis dataKey="name" stroke="#64748b" />
                         <YAxis stroke="#64748b" />
-                        <Tooltip 
+                        <Tooltip
                           contentStyle={{ backgroundColor: '#fff', border: '1px solid #e2e8f0', borderRadius: '8px' }}
                           formatter={(value) => `$${value.toLocaleString()}`}
                         />
@@ -208,7 +208,7 @@ const DashboardsPage = () => {
           {/* Finance Section */}
           {(selectedDept === 'all' || selectedDept === 'finance') && departmentData.finance && (
             <div className="space-y-4" data-testid="finance-visualizations">
-              <h2 className="text-xl font-bold text-slate-800" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Finance</h2>
+              <h2 className="text-xl font-bold text-slate-800" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>Finance</h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <Card className="shadow-md">
                   <CardHeader>
@@ -220,7 +220,7 @@ const DashboardsPage = () => {
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                         <XAxis dataKey="name" stroke="#64748b" />
                         <YAxis stroke="#64748b" />
-                        <Tooltip 
+                        <Tooltip
                           contentStyle={{ backgroundColor: '#fff', border: '1px solid #e2e8f0', borderRadius: '8px' }}
                           formatter={(value) => `$${value.toLocaleString()}`}
                         />
@@ -265,7 +265,7 @@ const DashboardsPage = () => {
           {/* Projects Section */}
           {(selectedDept === 'all' || selectedDept === 'projects') && departmentData.projects && (
             <div className="space-y-4" data-testid="projects-visualizations">
-              <h2 className="text-xl font-bold text-slate-800" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Projects</h2>
+              <h2 className="text-xl font-bold text-slate-800" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>Projects</h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <Card className="shadow-md">
                   <CardHeader>
@@ -277,7 +277,7 @@ const DashboardsPage = () => {
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                         <XAxis dataKey="name" stroke="#64748b" />
                         <YAxis stroke="#64748b" />
-                        <Tooltip 
+                        <Tooltip
                           contentStyle={{ backgroundColor: '#fff', border: '1px solid #e2e8f0', borderRadius: '8px' }}
                           formatter={(value, name) => {
                             if (name === 'completion') return `${value}%`;
@@ -324,7 +324,7 @@ const DashboardsPage = () => {
           {/* Knowledge Base Section */}
           {(selectedDept === 'all' || selectedDept === 'knowledge_base') && departmentData.knowledge_base && (
             <div className="space-y-4" data-testid="kb-visualizations">
-              <h2 className="text-xl font-bold text-slate-800" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Knowledge Base</h2>
+              <h2 className="text-xl font-bold text-slate-800" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>Knowledge Base</h2>
               <Card className="shadow-md">
                 <CardHeader>
                   <CardTitle className="text-lg">Views by Category</CardTitle>
@@ -335,7 +335,7 @@ const DashboardsPage = () => {
                       <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                       <XAxis dataKey="name" stroke="#64748b" />
                       <YAxis stroke="#64748b" />
-                      <Tooltip 
+                      <Tooltip
                         contentStyle={{ backgroundColor: '#fff', border: '1px solid #e2e8f0', borderRadius: '8px' }}
                       />
                       <Legend />
@@ -350,7 +350,7 @@ const DashboardsPage = () => {
           {/* Reports Section */}
           {(selectedDept === 'all' || selectedDept === 'reports') && departmentData.reports && (
             <div className="space-y-4" data-testid="reports-visualizations">
-              <h2 className="text-xl font-bold text-slate-800" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Reports</h2>
+              <h2 className="text-xl font-bold text-slate-800" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>Reports</h2>
               <Card className="shadow-md">
                 <CardHeader>
                   <CardTitle className="text-lg">Report Types Distribution</CardTitle>

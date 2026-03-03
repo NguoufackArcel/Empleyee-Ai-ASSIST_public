@@ -7,7 +7,7 @@ import { Textarea } from '../components/ui/textarea';
 import { useNavigate } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = "http://localhost:8001"//process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const ChatPage = () => {
@@ -87,10 +87,10 @@ const ChatPage = () => {
   };
 
   const exportChat = () => {
-    const chatText = messages.map(msg => 
+    const chatText = messages.map(msg =>
       `${msg.role.toUpperCase()}: ${msg.content}\n${new Date(msg.timestamp).toLocaleString()}\n\n`
     ).join('');
-    
+
     const blob = new Blob([chatText], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -103,7 +103,7 @@ const ChatPage = () => {
   return (
     <div className="flex h-screen bg-gradient-to-br from-slate-50 to-slate-100">
       <Sidebar isOpen={sidebarOpen} onToggle={() => setSidebarOpen(!sidebarOpen)} />
-      
+
       <div className="flex-1 flex flex-col">
         {/* Header */}
         <div className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between shadow-sm">
@@ -123,7 +123,7 @@ const ChatPage = () => {
                 <MessageSquare className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-slate-800" style={{fontFamily: 'Space Grotesk, sans-serif'}}>CorpIntel Chat</h1>
+                <h1 className="text-2xl font-bold text-slate-800" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>CorpIntel Chat</h1>
                 <p className="text-sm text-slate-500">Your AI-powered corporate assistant</p>
               </div>
             </div>
@@ -147,7 +147,7 @@ const ChatPage = () => {
               <div className="p-6 bg-white rounded-2xl shadow-lg mb-6">
                 <MessageSquare className="h-16 w-16 text-blue-500 mx-auto mb-4" />
               </div>
-              <h2 className="text-2xl font-bold text-slate-700 mb-2" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Welcome to CorpIntel Chat</h2>
+              <h2 className="text-2xl font-bold text-slate-700 mb-2" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>Welcome to CorpIntel Chat</h2>
               <p className="text-slate-500 max-w-md mb-6">Ask me anything about your company data - HR, Finance, Projects, and more!</p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <Button
@@ -183,11 +183,10 @@ const ChatPage = () => {
                 data-testid={`chat-message-${msg.role}`}
                 className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
-                <Card className={`max-w-3xl p-4 ${
-                  msg.role === 'user' 
-                    ? 'bg-gradient-to-r from-blue-500 to-indigo-600 text-white' 
+                <Card className={`max-w-3xl p-4 ${msg.role === 'user'
+                    ? 'bg-gradient-to-r from-blue-500 to-indigo-600 text-white'
                     : 'bg-white border border-slate-200 shadow-sm'
-                }`}>
+                  }`}>
                   <div className="flex items-start gap-3">
                     {msg.role === 'assistant' && (
                       <div className="p-2 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg flex-shrink-0">
@@ -195,19 +194,16 @@ const ChatPage = () => {
                       </div>
                     )}
                     <div className="flex-1">
-                      <p className={`text-sm ${
-                        msg.role === 'user' ? 'text-blue-100' : 'text-slate-500'
-                      } mb-1`}>
+                      <p className={`text-sm ${msg.role === 'user' ? 'text-blue-100' : 'text-slate-500'
+                        } mb-1`}>
                         {msg.role === 'user' ? 'You' : 'CorpIntel AI'}
                       </p>
-                      <p className={`whitespace-pre-wrap ${
-                        msg.role === 'user' ? 'text-white' : 'text-slate-700'
-                      }`}>
+                      <p className={`whitespace-pre-wrap ${msg.role === 'user' ? 'text-white' : 'text-slate-700'
+                        }`}>
                         {msg.content}
                       </p>
-                      <p className={`text-xs mt-2 ${
-                        msg.role === 'user' ? 'text-blue-200' : 'text-slate-400'
-                      }`}>
+                      <p className={`text-xs mt-2 ${msg.role === 'user' ? 'text-blue-200' : 'text-slate-400'
+                        }`}>
                         {new Date(msg.timestamp).toLocaleTimeString()}
                       </p>
                     </div>
@@ -224,9 +220,9 @@ const ChatPage = () => {
                     <MessageSquare className="h-5 w-5 text-blue-600" />
                   </div>
                   <div className="flex gap-1">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{animationDelay: '0s'}}></div>
-                    <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
-                    <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{animationDelay: '0.4s'}}></div>
+                    <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0s' }}></div>
+                    <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                    <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
                   </div>
                 </div>
               </Card>

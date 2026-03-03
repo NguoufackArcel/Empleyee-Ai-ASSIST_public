@@ -1,0 +1,100 @@
+{
+  "knowledge_base": [
+    {
+      "id": "1",
+      "title": "Employee Onboarding Guide",
+      "category": "HR",
+      "last_updated": "2025-10-15",
+      "views": 245,
+      "author": "HR Team"
+    },
+    {
+      "id": "2",
+      "title": "IT Security Best Practices",
+      "category": "IT",
+      "last_updated": "2025-10-20",
+      "views": 389,
+      "author": "IT Security"
+    },
+    {
+      "id": "3",
+      "title": "Expense Reporting Process",
+      "category": "Finance",
+      "last_updated": "2025-10-10",
+      "views": 512,
+      "author": "Finance Team"
+    },
+    {
+      "id": "4",
+      "title": "Remote Work Policy",
+      "category": "HR",
+      "last_updated": "2025-09-30",
+      "views": 678,
+      "author": "HR Management"
+    },
+    {
+      "id": "5",
+      "title": "Product Development Workflow",
+      "category": "Engineering",
+      "last_updated": "2025-10-18",
+      "views": 423,
+      "author": "Engineering Lead"
+    },
+    {
+      "id": "6",
+      "title": "Sales Team KPIs",
+      "category": "Sales",
+      "last_updated": "2025-10-05",
+      "views": 312,
+      "author": "Sales Leadership"
+    },
+    {
+      "id": "7",
+      "title": "Marketing Campaign Planning",
+      "category": "Marketing",
+      "last_updated": "2025-10-12",
+      "views": 210,
+      "author": "Marketing Team"
+    },
+    {
+      "id": "8",
+      "title": "Customer Support Best Practices",
+      "category": "Customer Support",
+      "last_updated": "2025-10-25",
+      "views": 650,
+      "author": "Support Team"
+    },
+    {
+      "id": "9",
+      "title": "Project Management Methodologies",
+      "category": "Operations",
+      "last_updated": "2025-09-28",
+      "views": 580,
+      "author": "Operations Team"
+    },
+    {
+      "id": "10",
+      "title": "Software Development Lifecycle",
+      "category": "Engineering",
+      "last_updated": "2025-10-22",
+      "views": 410,
+      "author": "Engineering Team"
+    },
+    {
+      "id": "11",
+      "title": "Company Code of Conduct",
+      "category": "Legal",
+      "last_updated": "2025-10-19",
+      "views": 932,
+      "author": "Legal Department"
+    },
+    {
+      "id": "12",
+      "title": "Cloud Infrastructure Guide",
+      "category": "IT",
+      "last_updated": "2025-10-07",
+      "views": 380,
+      "author": "IT Infrastructure"
+    }
+  ]
+}

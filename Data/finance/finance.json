@@ -1,0 +1,85 @@
+{
+  "finance": [
+    {
+      "id": "1",
+      "project": "Cloud Migration",
+      "budget": 250000,
+      "spent": 180000,
+      "status": "On Track",
+      "quarter": "Q4 2025"
+    },
+    {
+      "id": "2",
+      "project": "Marketing Campaign",
+      "budget": 120000,
+      "spent": 115000,
+      "status": "At Risk",
+      "quarter": "Q4 2025"
+    },
+    {
+      "id": "3",
+      "project": "Office Renovation",
+      "budget": 80000,
+      "spent": 45000,
+      "status": "On Track",
+      "quarter": "Q1 2026"
+    },
+    {
+      "id": "4",
+      "project": "Software Licenses",
+      "budget": 50000,
+      "spent": 48000,
+      "status": "On Track",
+      "quarter": "Q4 2025"
+    },
+    {
+      "id": "5",
+      "project": "Employee Training",
+      "budget": 30000,
+      "spent": 22000,
+      "status": "On Track",
+      "quarter": "Q4 2025"
+    },
+
+    {
+      "id": "6",
+      "project": "Customer Portal Upgrade",
+      "budget": 150000,
+      "spent": 120000,
+      "status": "Delayed",
+      "quarter": "Q1 2026"
+    },
+    {
+      "id": "7",
+      "project": "Data Center Expansion",
+      "budget": 400000,
+      "spent": 310000,
+      "status": "On Track",
+      "quarter": "Q2 2026"
+    },
+    {
+      "id": "8",
+      "project": "Product R&D Initiative",
+      "budget": 200000,
+      "spent": 150000,
+      "status": "On Track",
+      "quarter": "Q1 2026"
+    },
+    {
+      "id": "9",
+      "project": "Cybersecurity Upgrade",
+      "budget": 90000,
+      "spent": 89000,
+      "status": "At Risk",
+      "quarter": "Q4 2025"
+    },
+    {
+      "id": "10",
+      "project": "Sustainability Program",
+      "budget": 60000,
+      "spent": 35000,
+      "status": "On Track",
+      "quarter": "Q2 2026"
+    }
+  ]
+}
